@@ -122,3 +122,20 @@ banner 显示 `http://<VM IP>:8787` 与一次性 setup 码，浏览器建 owner�
 - 真机导入（fnOS/PVE）、VNC banner 目检、浏览器建号真点击以
   prerelease 说明的验证状态为准；CI 冒烟覆盖首启建号全链路。
 - 上游升级若改 env 名、硬编码路径或构建方式，本脚本需跟着改。
+
+## 上游同步（本仓不是 fork）
+
+本仓是普通公开仓（非 GitHub fork）：上游 `jingyi0605/OutcomeGo`
+历史 + 裸机部署 + 首启建号移植提交。同步上游新版靠手动 fetch
+合并，不走 fork 的 Sync fork 按钮：
+
+```sh
+git remote add upstream https://github.com/jingyi0605/OutcomeGo.git
+git fetch upstream
+git merge upstream/OutcomeGo   # 上游默认分支；冲突集中在 auth/setup 与 README
+# 解冲突后重跑 qcow2 workflow 冒烟，再发 prerelease
+```
+
+与功能 fork `izerok/OutcomeGo` 的差异：本仓不含服务器切换、
+Bark/额外通知渠道、活动面板、统筹群、发送后终止等 fork 产品
+功能；那些在功能 fork 里。裸机文件在旧仓暂保留不删。
