@@ -125,6 +125,11 @@ jobs:
           # (box owns uid 1000) and must not hang without a datasource.
           cat > /etc/cloud/cloud.cfg.d/99-outcomego.cfg <<'EOF'
           datasource_list: [ NoCloud, ConfigDrive, None ]
+          # cloud-init must not regenerate a MAC-bound netplan on the
+          # target (50-cloud-init.yaml pins the first-boot MAC); the
+          # shipped 99-outcomego.yaml matches by interface name instead.
+          network:
+            config: disabled
           system_info:
             default_user:
               name: box
