@@ -138,7 +138,8 @@ case "$OG_REF" in
 esac
 [ -f "$SRC_DIR/apps/server/src/setup-route.ts" ] || { echo "missing first-boot setup route in source tree" >&2; exit 1; }
 PLUGIN_COUNT=$(find "$SRC_DIR/packages/plugins" -mindepth 2 -maxdepth 2 -name plugin.json | wc -l)
-[ "$PLUGIN_COUNT" -ge 34 ] || { echo "plugin set incomplete: $PLUGIN_COUNT < 34" >&2; exit 1; }
+# Upstream 0.1.9 ships 33 plugins; the feature fork adds Bark (34).
+[ "$PLUGIN_COUNT" -ge 33 ] || { echo "plugin set incomplete: $PLUGIN_COUNT < 33" >&2; exit 1; }
 for plugin in dingtalk-notify feishu-notify; do
   [ -f "$SRC_DIR/packages/plugins/$plugin/plugin.json" ] || { echo "missing plugin $plugin in source tree" >&2; exit 1; }
 done
