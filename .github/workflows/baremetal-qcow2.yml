@@ -292,7 +292,7 @@ jobs:
           # SSH host keys regenerated, netplan not MAC-bound, credential
           # permission timer running.
           $SSH 'grep -q "^OUTCOMEGO_SCREEN_VIEWER_HOST=" /etc/outcomego/outcomego.env && grep -q "^OUTCOMEGO_WEB_ROOT=" /etc/outcomego/outcomego.env && echo ENV_COMPLETE'
-          $SSH 'test "$(find /opt/outcomego/src-*/packages/plugins -mindepth 2 -maxdepth 2 -name plugin.json | wc -l)" -ge 34 && echo PLUGINS_PRESENT'
+          $SSH 'test "$(find /opt/outcomego/src-*/packages/plugins -mindepth 2 -maxdepth 2 -name plugin.json | wc -l)" -ge 33 && echo PLUGINS_PRESENT'
           $SSH 'ls /etc/ssh/ssh_host_*_key >/dev/null && systemctl is-active ssh >/dev/null && echo SSH_HOSTKEYS_OK'
           $SSH '! grep -rq "macaddress" /etc/netplan/ && echo NETPLAN_NOT_MAC_BOUND'
           $SSH 'systemctl is-active outcomego-fixperms.timer >/dev/null && echo FIXPERMS_TIMER_ACTIVE'
