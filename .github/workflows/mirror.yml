@@ -1,0 +1,19 @@
+name: mirror transplant history
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  mirror:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Mirror baremetal/clean-transplant history into OutcomeGo branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git clone --bare --single-branch --branch baremetal/clean-transplant https://github.com/izerok/OutcomeGo.git mirror.git
+          cd mirror.git
+          HEAD_SHA=$(git rev-parse HEAD)
+          echo "source HEAD $HEAD_SHA"
+          test "$HEAD_SHA" = "b8ab4c394c1d24eafb481e087fdbfb19849d086e"
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:refs/heads/OutcomeGo
