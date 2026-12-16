@@ -7,6 +7,13 @@
 > [deploy/baremetal/README.md](deploy/baremetal/README.md)。
 > 本仓不含功能 fork 的产品功能（服务器切换、Bark/额外通知渠道、
 > 活动面板、统筹群）。
+>
+> **基线口径（2026-12-16）**：上游 `jingyi0605/OutcomeGo` v0.2.0 已于
+> 2026-12-16 17:17 CST 正式发布（head `12c91c2`）；本仓当前镜像基线仍为
+> `cfa2b48`（上游 `2fd7c15` + 裸机移植），**尚未同步 v0.2.0、未重打镜像**。
+> 同步 v0.2.0 待功能 fork `izerok/OutcomeGo` 同步验收后再进行。按 C 双轨
+> 口径，裸机/单容器/Pages 等部署形态留 fork 维护、不提上游；产品功能
+> 上游化与部署留 fork 分开推进。本次仅更新口径说明，未改构建与部署逻辑。
 
 <p align="center">
   <img src="docs/images/outcomego-logo.png" alt="OutcomeGo 标志" height="180">
